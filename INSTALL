@@ -31,6 +31,9 @@ else:
 	There is a small shell script called install.sh provided, which
 	automatically does the above steps.
 
+If you have an openSUSE system, grc is available from the repositories:
+	zypper install grc
+
 If you're on OS X and using Homebrew,
 	brew install grc
 
