@@ -3,11 +3,26 @@ regexp=on ([^,]+), link-type (\S+)
 colours=unchanged, bold green, green
 -
 # Basic Line (-nS)
-regexp=^(\d+):(\d+):(\d+\.\d+) (\S+) (\S+) (>) (\S+):
-colours=unchanged,bold white,bright_white,dark white,cyan, bright_green, bold red, bright_blue
+regexp=^(\d+):(\d+):(\d+\.\d+) (\S+)
+colours=unchanged,bold white,bright_white,dark white,bold cyan
 -
-# IP
-regexp=(?:\d{1,3}\.){3}(?:\d{1,3})
+# Header
+regexp=(?:\(.+\))
+colours=bold yellow
+-
+regexp=(TCP)|(UDP)
+colours=unchanged,bold magenta,bold yellow
+-
+# Hostname > Hostname
+regexp=(\S+) (>) (\S+):
+colours=unchanged,bright_green,bold red,bright_blue
+#-
+#[ options ]
+#regexp=(\[.+\])
+#colours=bold
+-
+# IP(4 and 6)
+regexp=\s(?:((\d{1,3}\.){3}\d{1,3})|((\w*\:){2,7}(\w+)?)(\.\d+)?)
 colours=bold
 -
 # Summary
