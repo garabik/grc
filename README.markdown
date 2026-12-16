@@ -106,6 +106,17 @@ etc...
 
 `grc` will execute command with optional parameters piping its stdout into `grcat`.
 
+When a command such as `journalctl` normally opens its own pager, this pipe
+means the command no longer sees a terminal on stdout and may skip paging.
+To page the colourised output, put the pager after `grc`:
+
+```sh
+grc --colour=on journalctl --no-pager | less -R
+```
+
+`--colour=on` keeps colour enabled while `grc` writes to the pipe. `less -R`
+displays the colour sequences.
+
 Configuration file for `grcat` is determined by `/etc/grc.conf` or `~/.grc/grc.conf` file.
 
 Format of `/etc/grc.conf` or `~/.grc/grc.conf:` each entry consists of 2 lines, between entries there can be any number of empty lines or lines beginning with # (comments).
